@@ -29,3 +29,7 @@ make run_server
 ```
 
 Now you can go on the site : [agenda](https://127.0.0.1:8000)
+
+
+UPDATE !!!!!!
+AS THE aws.env file was removed the compilation of the project wont work
