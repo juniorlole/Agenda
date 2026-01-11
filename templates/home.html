@@ -1,0 +1,17 @@
+{% load static %}
+{% autoescape on %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home Page</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+  <h1>AGENDA</h1>
+  <div class="sign-in-out-buttons">
+    <button class="sign-in-button" onclick="window.location.href='/signin'">Sign In</button>
+    <button class="sign-in-button" onclick="window.location.href='/signup'">Sign Up</button>
+  </div>
+</body>
+</html>
+{% endautoescape %}

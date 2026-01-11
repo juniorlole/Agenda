@@ -1,0 +1,30 @@
+body {
+    font-family: sans-serif;
+  }
+
+h1 {
+  font-size: 50px;
+  text-align: center;
+}
+
+.sign-in-out-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.sign-in-button,
+.sign-out-button {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #3498db;
+  border: none;
+  cursor: pointer;
+}
+
+.sign-in-button:hover,
+.sign-out-button:hover {
+  background-color: #2980b9;
+}

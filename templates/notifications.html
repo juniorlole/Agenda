@@ -1,0 +1,60 @@
+{% load static %}
+{% autoescape on %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+</head>
+<body>
+    <header>
+      <a href='/calendar'>My Calendar</a>
+    </header>
+<h1>Notifications</h1>
+<div class="notification-container">
+  {% for event_invitation in event_invitations %}
+  <div class="notification event-invitation">
+    <p>Event invitation:</p>
+    <p>Title : {{ event_invitation.event_title }}</p>
+    <p>From : {{ event_invitation.owner_name }}</p>
+    <div class="buttons">
+      <form action="{% url 'notifications' %}" method="post">
+        {% csrf_token %}
+        {{ event_form.as_p }}
+        <input type="hidden" name="form_id" value="event">
+        <input type="hidden" name="event_id" value="{{ event_invitation.event_id }}">
+        <input type="submit" value="Submit">
+      </form>
+    </div>
+  </div>
+{% endfor %}
+  {% for contact_invitation in contact_invitations %}
+  <div class="notification contact-invitation">
+    <p>Contact invitation: {{ contact_invitation.user_id }}</p>
+    <div class="buttons">
+      <form id="contact" method="POST">
+        {% csrf_token %}
+        {{ contact_form.as_p}}
+        <input type="hidden" name="form_id" value="contact">
+        <input type="hidden" name="username" value="{{ contact_invitation.user_id }}">
+        <input type="submit" value="Submit">
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+  {% for notification in notifications %}
+  <div class="notification">
+    <p>{{ notification.message }}</p>
+    <div class="buttons">
+      <form id="notification" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="form_id" value="notification">
+        <button name='notification' value="{{ notification.id }}" class="delete-button">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+</body>
+</html>
+{% endautoescape %}

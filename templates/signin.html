@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+{% autoescape on %}
+<html>
+<head>
+  <title>SIGN IN</title>
+  <link rel="stylesheet" href="{% static 'css/signin.css' %}">
+</head>
+<body>
+  <h1>SIGN IN</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Submit">
+    <a href="password_reset">Forgot your password?</a>
+  </form>
+</body>
+</html>
+{% endautoescape %}

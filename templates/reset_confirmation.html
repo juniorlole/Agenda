@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+{% autoescape on %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restore password</title>
+</head>
+<body>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Reset Password</button>
+</form>
+</body>
+
+</html>
+{% endautoescape %}

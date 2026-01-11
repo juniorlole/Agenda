@@ -1,0 +1,48 @@
+.notification-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.event-invitation,
+.contact-invitation {
+  background-color: #e0e0e0;
+}
+
+.buttons {
+  display: flex;
+  margin-left: 10px;
+}
+
+.accept-button,
+.refuse-button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+
+.refuse-button {
+  background-color: #f44336; /* Red */
+}
+
+.delete-button {
+  background-color: #F44336; /* Red */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}

@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+{% autoescape on %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+</head>
+<body>
+    <header>
+      <a href='/calendar'>My Calendar</a>
+    </header>
+    <h1>{{ event.title }}</h1>
+    <p>Owner: {{ event.owner_name }}</p>
+    <p>Start time: {{ event.begintime }}</p>
+    <p>End time: {{ event.endtime }}</p>
+    <p>Location: {{ event.location }}</p>
+    <p>Description: {{ event.description }}</p>
+    <h2>Attendees</h2>
+    <ul>
+        {% for attendee in event.attendees %}
+            <li>{{ attendee }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+{% endautoescape %}

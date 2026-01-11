@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+{% autoescape on %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event addition</title>
+    <link rel="stylesheet" href="{% static 'css/events.css' %}">
+</head>
+<body>
+    <header>
+      <a href='/calendar'>My Calendar</a>
+    </header>
+    <h1> Add an event</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add event</button>
+    </form>
+</body>
+</html>
+{% endautoescape %}

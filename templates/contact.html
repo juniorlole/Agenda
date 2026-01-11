@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+{% autoescape on %}
+<html lang="en">
+<head>
+  <title>Contact</title>
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+</head>
+<body>
+    <div class="header-container">
+        <header>
+          <a href='/calendar'>My Calendar</a>
+        </header>
+    </div>
+ <form method="GET">
+     {{ form1 }}
+     <button type="submit">Search</button>
+</form>
+ <h1>Contact</h1>
+    <form method="POST" id="add-user-form">
+        {% csrf_token %}
+        {{ form2 }}
+        <button type="submit">Add users</button>
+    </form>
+<script src="{%static 'js/contact.js' %}"></script>
+</body>
+</html>
+{% endautoescape %}

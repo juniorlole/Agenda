@@ -1,0 +1,95 @@
+.header-container {
+  clear: both;
+}
+
+.header-container a {
+  float: right;
+  margin-right: 20px;
+}
+
+/* Style the title */
+.header-container h1 {
+  float: left;
+  margin-left: 10px;
+}
+/* Add top margin to the content */
+.content {
+  padding-top: 50px;
+}
+
+.notification-button {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+table {
+  width: 75%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+th {
+  background-color: #4caf50;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+p {
+  margin: 0;
+  font-size: 16px;
+}
+
+h2 {
+  margin: 16px 0;
+  font-size: 20px;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+aside {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20%;
+  padding-top: 50px;
+}
+
+aside h2 {
+  font-size: 1.2em;
+  margin: 0.5em 0 0.5em 0;
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+aside li {
+  margin: 0.5em 0;
+}

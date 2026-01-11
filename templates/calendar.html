@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+{% autoescape on %}
+<html>
+<head>
+  <title>My events</title>
+  <link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+</head>
+<body>
+<div class="header-container">
+  <header>
+        <h1>My Agenda</h1>
+        <form action="{% url 'logout' %}" method="get">
+              <button onclick="return confirmLogOut()">Log Out</button>
+        </form>
+  </header>
+</div>
+<div class="content">
+  <button onclick="window.location.href='/calendar/notifications'" class="notification-button">Notifications</button>
+  <h2>Events</h2>
+  <div class="events-container">
+    <button> <a href='event'>Create Event</a></button>
+    <h3>Events I own :</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Owner</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in owned_events %}
+          <tr>
+            <td>{{ event.id }}</td>
+            <td>{{ event.title }}</td>
+            <td>{{ event.owner_name }}</td>
+            <td>{{ event.begintime }}</td>
+            <td>{{ event.endtime }}</td>
+            <td>
+              <form action="{% url 'event_detail' event.id %}" method="get">
+              <button type="submit">View details</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Events I attend :</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Owner</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in attended_events %}
+          <tr>
+            <td>{{ event.id }}</td>
+            <td>{{ event.title }}</td>
+            <td>{{ event.owner_name }}</td>
+            <td>{{ event.begintime|date }}</td>
+            <td>{{ event.endtime|date }}</td>
+            <td>
+              <form action="{% url 'event_detail_guest' event.id %}" method="get">
+              <button type="submit">View details</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <aside>
+      <h2>Contacts</h2>
+    <button> <a href='contact'>Add a new user</a></button>
+
+    {% for contact in contact_list %}
+      <ul>
+        <li>{{contact}}</li>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name=username value={{contact}}>
+          <button type="submit" onclick="return confirmDelete()">Delete</button>
+        </form>
+      </ul>
+    {% endfor %}
+  </aside>
+</div>
+<script src="{%static 'js/calendar.js' %}"></script>
+</body>
+</html>
+{% endautoescape %}

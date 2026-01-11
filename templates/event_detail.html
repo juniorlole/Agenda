@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+{% autoescape on %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+</head>
+<body>
+    <header>
+      <a href='/calendar'>My Calendar</a>
+    </header>
+    <form action="{% url 'modify_event' event.id %}" method="get">
+            <button type="submit">Modify</button>
+    </form>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="form_id" value="delete">
+        <button type="submit" onclick="return confirmDelete()">Delete</button>
+    </form>
+    <h1>{{ event.title }}</h1>
+    <p>Owner: {{ event.owner_name }}</p>
+    <p>Start time: {{ event.begintime }}</p>
+    <p>End time: {{ event.endtime }}</p>
+    <p>Location: {{ event.location }}</p>
+    <p>Description: {{ event.description }}</p>
+    <h2>Attendees</h2>
+    <ul>
+        {% for attendee in event.attendees %}
+            <li>{{ attendee }}</li>
+        {% endfor %}
+    </ul>
+<aside>
+    <h2>Contacts</h2>
+    <form method="POST" action="{% url 'event_detail' event.id|escape %}" id="form">
+    {% csrf_token %}
+    {{ form.as_table }}
+    <input type="hidden" name="form_id" value="add">
+    <input type="submit" value="Submit"
+           onclick="return confirmSubmitContact()">
+    </form>
+</aside>
+<script src="{%static 'js/event_detail.js' %}"></script>
+</body>
+</html>
+{% endautoescape %}

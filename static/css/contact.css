@@ -1,0 +1,41 @@
+form {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+label {
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+input[type="text"] {
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #eee;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #ddd;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  font-size: 14px;
+  margin: 10px 0;
+}
